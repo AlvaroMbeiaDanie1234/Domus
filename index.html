@@ -1,0 +1,768 @@
+<html lang="en"><head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="viewport-fit=cover, width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+		<meta name="HandheldFriendly" content="true">
+		<meta name="description" content="Elegant and affordable Smart Houses with everything built in. Buy or rent one starting at $550/month.">
+
+		<link rel="stylesheet" href="css/frame.css" type="text/css">
+		<link rel="stylesheet" href="css/app.css" type="text/css">
+		<link rel="stylesheet" href="css/single-choice.css" type="text/css">
+		<link rel="stylesheet" href="css/mobile.css" type="text/css">
+		<link rel="stylesheet" href="css/invest.css" type="text/css">
+		<link rel="stylesheet" href="css/hdw5aau.css">
+		
+		<link rel="preconnect" href="https://fonts.googleapis.com"> 
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""> 
+		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+		<link rel="icon" href="images/favicon.png">
+		<link rel="mask-icon" href="images/touch-bar-icon.svg" color="#666666">
+		<link rel="apple-touch-icon-precomposed" href="images/icon.png">
+
+		<title>Domus — Elegant and Affordable Smart House</title>
+
+		<meta name="twitter:card" content="summary">
+		<meta name="twitter:site" content="@roombus">
+		<meta name="twitter:description" content="Disaster-proof smart house that withstands storms, survives earthquakes, and even stops burglars.">
+		<meta name="twitter:image" content="https://www.roombus.com/images/happy_face.png">
+
+		<meta property="og:title" content="Roombus — Elegant and Affordable Smart House">
+		<meta property="og:description" content="Disaster-proof smart house that withstands storms, survives earthquakes, and even stops burglars.">
+		<meta property="og:image" content="images/social_share_image.jpg">
+		<meta property="og:url" content="https://www.roombus.com/">
+		<meta property="og:type" content="website">
+		
+		<style>
+			input::-webkit-input-placeholder {
+				color: #666666 !important;
+			}
+			input:-webkit-autofill,
+			input:-webkit-autofill:hover,
+			input:-webkit-autofill:focus,
+			input:-webkit-autofill:active {
+				box-shadow: 0 0 0 1000px white inset !important;
+				-webkit-text-fill-color: #000 !important;
+			}
+		</style>
+		
+		<script>
+			let waitlist = {
+				join: async (element) => {
+					const email = document.getElementById("waitlist-email");
+					const isValidEmail = (e) => {
+						if (e == "") return false;
+						var regex = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
+						if (regex.test(e)) return true;
+						else return false;
+					}
+					
+					if (!isValidEmail(email.value)) {
+						return gsap.fromTo(element, {background: "#F09084", width: 100}, {background: "#FFFFFF", width: 90});
+					}
+					
+					waitlist.isBusy = true;
+					element.style.pointerEvents = email.style.pointerEvents = "none";
+					gsap.to(document.getElementById("waitlist-arrow"), {opacity: 0});
+					gsap.to(element, {background: "#6DCE78", width: 30});
+					
+					const restore = () => {
+						waitlist.isBusy = false;
+						element.style.pointerEvents = email.style.pointerEvents = "unset";
+						gsap.to(document.getElementById("waitlist-arrow"), {opacity: 1});
+						gsap.to(element, {background: "#FFFFFF", width: "auto"});
+					};
+					
+					try {
+						let data = await fetch("https://api.roombus.com/join/waitlist", {
+							method: "POST",
+							headers: { 'Content-Type': 'application/json;charset=utf-8' },
+							body: JSON.stringify({
+								email: email.value
+							})
+						});
+						
+						data = await data.json();
+					
+						if (data.status !== 200) return restore();
+						
+						setTimeout(() => {
+							gsap.to(element, {background: "#FFFFFF", width: 0, padding: 0, margin: 0});
+							//Reset placeholder text
+							email.setAttribute("placeholder", "");
+							
+							//Clear email
+							var exitInterval = setInterval(function () {
+								if (email.value.length == 0) {
+									clearInterval(exitInterval);
+							
+									//Re-Enter placeholder text
+									var i = 0;
+									var placeholderText = data.message;
+									var placholderInterval = setInterval(function () {
+										if (i >= placeholderText.length) {
+											clearInterval(placholderInterval);
+											return;
+										}
+										else i++;
+							
+										email.setAttribute("placeholder", placeholderText.substring(0, i));
+									}, 30);
+							
+									return;
+								}
+							
+								email.value = email.value.substring(0, email.value.length - 1);
+							}, 30);
+						}, 500);
+					}
+					catch (error) {
+						return restore();
+					}
+				},
+				
+				rollover: (element) => {
+					if (waitlist.isBusy) return false;
+					gsap.to(element, {width: 90});
+				},
+				
+				rollout: (element) => {
+					if (waitlist.isBusy) return false;
+					gsap.to(element, {width: "auto"});
+				},
+			}
+		</script>
+
+	</head>
+
+	<body>
+
+
+
+		<!-- <section id="home" class="slide">
+			<div class="header">
+				<div class="roombus-logo"></div>
+			</div>
+			<div class="text-holder">
+				<div class="title">Introducing Nest.</div>
+				<div class="caption">Elegant and affordable Smart House with everything built in. Available to order March 2022.</div>
+				<div class="home-cta">
+					<span class="highlight">RESERVATIONS SOLD OUT</span>
+				</div>
+			</div>
+			<img onclick="BuildFrame.show()" class="scroll-arrow" src="images/button_down_arrow.svg" />
+		</section> -->
+		
+		<section id="station" class="slide" style="background-image: url('images/home_station_hero.jpg');">
+			<img src="images/happy_face_white_icon.svg" style="position: absolute; left: 0px; right: 0px; width: 50px; margin: 0px auto; top: 50px;">
+			
+			<div style="position: absolute; left: 10%; bottom: 15%; width: 80%; max-width: 410px; font-family: 'Space Grotesk', sans-serif;color: white; font-size: 29px; letter-spacing: -0.8px;">
+				<div><b>Domus is coming.</b> Enter your email to join our waitlist.</div>
+				<div style="display: flex; flex-direction: row; justify-content: space-between; margin-top: 30px">
+					<div style="flex-grow: 2; background: white; height: 50px;">
+						<input id="waitlist-email" type="email" maxlength="50" placeholder="Enter your email" style="padding: 10px 15px; color: black; font-size: 18px; font-weight: 500; font-family: 'Space Grotesk', sans-serif; box-sizing: border-box; width: 100%;">
+					</div>
+					<div style="margin-left: 2px; background: white; height: 50px; padding: 16px; box-sizing: border-box; cursor: pointer; overflow: hidden;" onmouseover="waitlist.rollover(this)" onmouseout="waitlist.rollout(this)" onclick="waitlist.join(this)"><img id="waitlist-arrow" src="images/icon-arrow.svg" style="height: 16px; pointer-events: none;"></div>
+				</div>
+			</div>
+		</section>
+
+
+
+		<section id="build" class="slide">
+			<a id="build-scroll-position"></a>
+			<div class="text-holder">
+				<div class="heading">
+					<div class="build-title" id="build-h1">DESIGNED TO</div><div class="build-title" id="build-h3">BE ENJOYED.</div>
+				</div>
+				<div id="build-features">
+					<div class="feature">
+						<img class="icon" src="images/build_icon_earthquake.svg">
+						<div class="label">Earthquake Resistant</div>
+					</div>
+					<div class="feature">
+						<img class="icon" src="images/build_icon_hurricane.svg">
+						<div class="label">Hurricane-Proof</div>
+					</div>
+					<div class="feature">
+						<img class="icon" src="images/build_icon_fire.svg">
+						<div class="label">Fire Resistant</div>
+					</div>
+				</div>
+			</div>
+			<div class="container">
+			    <div class="summary-text" id="build-summary">Nest is a beautiful Smart House built with a rigid steel keyframe. It’s burglarproof and lightweight so you can put it virtually anywhere: in your backyard, or completely off-grid in the middle of nowhere. <span class="emphasis">No, it’s not a shipping container.</span></div>
+				<div class="jump-button" id="build-button" onclick="gotoSlide('interior-entrance')">
+					<svg class="box" width="10px" height="13px" viewBox="0 0 10 13" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+						<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+							<g transform="translate(-89.000000, -826.000000)">
+								<g transform="translate(80.000000, 818.000000)">
+									<path class="arrow_vector" d="M13.6823596,21 C13.9478162,21 14.1690301,20.9065986 14.3460011,20.7197958 L18.084515,16.9812819 C18.2713178,16.7895632 18.3647192,16.5732653 18.3647192,16.332388 C18.3647192,16.0767631 18.2823785,15.8678389 18.1176971,15.7056154 C17.9530157,15.5433919 17.7502363,15.4622802 17.509359,15.4622802 C17.3717149,15.4622802 17.2500473,15.4893175 17.1443562,15.5433919 C17.0386652,15.5974664 16.9464927,15.6638306 16.8678389,15.7424844 L15.680658,16.9222915 L14.528537,18.2628474 L14.5819626,17.0107771 L14.5819626,8.93647192 C14.5819626,8.65626773 14.4983929,8.43013802 14.3312535,8.25808281 C14.1641142,8.0860276 13.9478162,8 13.6823596,8 C13.4119871,8 13.1932312,8.0860276 13.0260919,8.25808281 C12.8589525,8.43013802 12.7753829,8.65626773 12.7753829,8.93647192 L12.7753829,17.0107771 L12.8321316,18.267252 L11.6766875,16.9222915 L10.4968803,15.7424844 C10.4182265,15.6638306 10.3260541,15.5974664 10.220363,15.5433919 C10.114672,15.4893175 9.99300435,15.4622802 9.85536018,15.4622802 C9.61448289,15.4622802 9.41170354,15.5433919 9.24702212,15.7056154 C9.08234071,15.8678389 9,16.0767631 9,16.332388 C9,16.5732653 9.0934014,16.7895632 9.2802042,16.9812819 L13.0187181,20.7197958 C13.1956892,20.9065986 13.416903,21 13.6823596,21 Z" fill-rule="nonzero"></path>
+								</g>
+							</g>
+						</g>
+					</svg>
+					<div class="icon"></div><div class="icon-zoom"></div><div class="label">Explore Build</div>
+				</div>
+			</div>
+		</section>
+
+
+
+
+		<section id="interior-entrance" class="hero-photo">
+			<img class="hero-photo" srcset="images/living_space.jpg 1440w, images/living_space_2x.jpg 2880w, images/living_space_3x.jpg 4320w" alt="Roombus Nest Solo interior image showing entrance">
+		</section>
+
+
+
+
+		<section id="features">
+			<div class="text-holder">
+				<div class="sub-heading">Made for Happiness.<br>Committed to the environment.</div>
+				<div class="section-title">People need healthy and happy spaces to live, work and play. We're helping people thrive through thoughtful human-centered design, precision engineering and IoT technology.</div>
+				<img class="usgbc-badge" src="images/usgbc_badge.svg">
+			</div>
+			<div class="container">
+				<div class="feature-container">
+					<div class="feature-image health"></div>
+					<div class="feature-card">
+						<div class="highlight">HEALTH</div>
+						<div class="caption">A Healthy Home.</div>
+						<div class="comment">Built with your health in mind using toxin-free materials. Nest features embedded sensors that intelligently monitor indoor air quality and filters out dust, viruses, and other pollutants hundreds of times daily.</div>
+					</div>
+				</div>
+				<div class="feature-container reverse">
+					<div class="feature-image efficient"></div>
+					<div class="feature-card">
+						<div class="highlight">ECO-FRIENDLY</div>
+						<div class="caption">Highly Efficient by Design.</div>
+						<div class="comment">We use 4 layers of glass for windows, premium insulation in walls and a smart HVAC to greatly reduce the need for heating or cooling all year round. The external glass façade is a tough composite burglarproof layer.</div>
+					</div>
+				</div>
+				<div class="feature-container">
+					<div class="feature-image kitchen"></div>
+					<div class="feature-card">
+						<div class="highlight">UTILITY</div>
+						<div class="caption">Fully Fitted Kitchen.</div>
+						<div class="comment">
+							Enjoy happy cooking with full-size appliances. You get an electric induction cooktop, dishwasher, pullout pantry, over-the-range oven and a French Door fridge. Choose your built-in kitchen from GE, Bosch, Miele, LG or Samsung.
+							<img src="images/kitchen_brands.svg" class="footer-image">
+						</div>
+					</div>
+				</div>
+				<div class="feature-container reverse">
+					<div class="feature-image bathroom"></div>
+					<div class="feature-card">
+						<div class="highlight">HIGH END</div>
+						<div class="caption">Yes to Shower Time.</div>
+						<div class="comment">Cheers to a compact house with a spacious bathroom! We spent months optimizing every square inch of the bathroom floor. Features accessible shower and toilet spaces, washing machine and dryer, rain shower, bidet spray and a ceiling speaker.</div>
+					</div>
+				</div>
+				<div class="feature-container">
+					<div class="feature-image functional"></div>
+					<div class="feature-card">
+						<div class="highlight">FUNCTIONAL</div>
+						<div class="caption">A Space that Works.</div>
+						<div class="comment">Every aspect of Nest has been thoughtfully designed to match form with function. We've centered its elegant design around modern day lifestyle and activities. Each Nest features a cozy WFH corner that's great for deep work.</div>
+					</div>
+				</div>
+				<div class="feature-container reverse">
+					<div class="feature-image light"></div>
+					<div class="feature-card">
+						<div class="highlight">POWER</div>
+						<div class="caption">Let there be LIGHT.</div>
+						<div class="comment">LIGHT is a modern dual inverter and battery system. Enjoy up to 6KWh of solar energy storage for all year off-grid living, or as backup power — even to your main home.</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+
+
+		<section class="columns">
+			<div class="explainer">
+				<div class="heading">LET'S GO CUSTOM.</div>
+				<div class="caption">
+					<div>The flexibility of Nest enables it to be used in a myriad of ways. With no-kitchen and no-bathroom configurations, Nest can be accessorized into anything you want it to be.</div>
+					<div class="exclusive-badge">
+						<img class="icon" src="images/icon_exclusive.svg">
+						<div class="label">EXCLUSIVE</div>
+					</div>
+					<div>Take customizations to the next level with Nest Exclusive. Our Exclusive design team is available to work with you to deliver bespoke experiences for your Nest.</div>
+				</div>
+			</div>
+			<div class="image-container">
+				<img class="image" srcset="images/utility_solo_nest_small.jpg 800w, images/utility_solo_nest.jpg 1440w" alt="Roombus Nest Solo">
+			</div>
+		</section>
+
+
+
+
+		<section id="smart">
+			<div id="smart-poster" class="slide">
+				<div class="text-holder">
+
+					<div class="smart-icon-container">
+						<div class="smart-icon">
+							<img src="images/icon_smart_security.svg" class="icon">
+							<div class="label">Security</div>
+						</div>
+						<div class="smart-icon">
+							<img src="images/icon_smart_guest_access.svg" class="icon">
+							<div class="label">Guest Access</div>
+						</div>
+						<div class="smart-icon">
+							<img src="images/icon_smart_roomos.svg" class="icon">
+							<div class="label">RoomOS</div>
+						</div>
+						<div class="smart-icon">
+							<img src="images/icon_smart_online.svg" class="icon">
+							<div class="label">Always Online</div>
+						</div>
+					</div>
+
+					<div class="title">You deserve a smart home.</div>
+					<div class="summary-text">Nest is always connected. Launch the Domus app to securely control and monitor your home — even from a thousand miles away.</div>
+					<div class="jump-button" id="smart-button" onclick="gotoSlide('smart-doorman-slide')">
+						<svg class="box" width="10px" height="13px" viewBox="0 0 10 13" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+							<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+								<g transform="translate(-89.000000, -826.000000)">
+									<g transform="translate(80.000000, 818.000000)">
+										<path class="arrow_vector" d="M13.6823596,21 C13.9478162,21 14.1690301,20.9065986 14.3460011,20.7197958 L18.084515,16.9812819 C18.2713178,16.7895632 18.3647192,16.5732653 18.3647192,16.332388 C18.3647192,16.0767631 18.2823785,15.8678389 18.1176971,15.7056154 C17.9530157,15.5433919 17.7502363,15.4622802 17.509359,15.4622802 C17.3717149,15.4622802 17.2500473,15.4893175 17.1443562,15.5433919 C17.0386652,15.5974664 16.9464927,15.6638306 16.8678389,15.7424844 L15.680658,16.9222915 L14.528537,18.2628474 L14.5819626,17.0107771 L14.5819626,8.93647192 C14.5819626,8.65626773 14.4983929,8.43013802 14.3312535,8.25808281 C14.1641142,8.0860276 13.9478162,8 13.6823596,8 C13.4119871,8 13.1932312,8.0860276 13.0260919,8.25808281 C12.8589525,8.43013802 12.7753829,8.65626773 12.7753829,8.93647192 L12.7753829,17.0107771 L12.8321316,18.267252 L11.6766875,16.9222915 L10.4968803,15.7424844 C10.4182265,15.6638306 10.3260541,15.5974664 10.220363,15.5433919 C10.114672,15.4893175 9.99300435,15.4622802 9.85536018,15.4622802 C9.61448289,15.4622802 9.41170354,15.5433919 9.24702212,15.7056154 C9.08234071,15.8678389 9,16.0767631 9,16.332388 C9,16.5732653 9.0934014,16.7895632 9.2802042,16.9812819 L13.0187181,20.7197958 C13.1956892,20.9065986 13.416903,21 13.6823596,21 Z" fill-rule="nonzero"></path>
+									</g>
+								</g>
+							</g>
+						</svg>
+						<div class="icon"></div><div class="icon-zoom"></div><div class="label">Explore Smart Home</div>
+					</div>
+
+				</div>
+			</div>
+
+
+			<div id="smart-doorman-slide" class="smart-slide slide">
+				<div class="title">Your personal Doorman.</div>
+				<div class="caption shy">Unlock your front door, or activate Watcher — our integrated home security and alarm system. Rotate the knob to engage a 3,000 lbs-resistant deadbolt for added security.</div>
+			</div>
+
+
+			<div id="smart-roomos-slide" class="smart-slide slide">
+				<div class="text-holder">
+					<div class="caption"><b>Your home has a powerful computer</b> <span class="shy">that's more powerful than the computer that landed Neil Armstrong on the moon. RoomOS is an encrypted smart home operating system running on modern Intel and ARM coprocessors. With up to 10TB of local storage, you have enough space to hold your security feed history for years. No cloud storage subscription needed.</span></div>
+				</div>
+			</div>
+
+
+			<div id="smart-features-slide" class="slide">
+				<div class="text-holder">
+					<div class="title">Nest is pretty smart.</div>
+
+					<div class="smart-features">
+						<div class="feature">
+							<img src="images/icon_smart_digital_key.svg" class="icon">
+							<div class="label">Remote Unlock</div>
+							<div class="summary">You can unlock your front door to allow a package delivery, or to let mom in while you’re still on your way home. All safely from your mobile phone.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_light.svg" class="icon">
+							<div class="label">Smart Lights</div>
+							<div class="summary">Adjust the color and intensity of all the lights from super bright to whisper dim. Lights dynamically fade throughout the evening to get you set for bed.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_climate.svg" class="icon">
+							<div class="label">Smart Climate Control</div>
+							<div class="summary">The air inside your Nest is always pure and just the way you like it. Our integrated smart HVAC system efficiently monitors the air 1,440x a day to keep you comfortable.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_window.svg" class="icon">
+							<div class="label">Powered Windows</div>
+							<div class="summary">All windows in the Nest feature smart glass that you can switch on or off. Turn it on to allow light come in, or off for blackout and privacy.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_speaker.svg" class="icon">
+							<div class="label">Smart Ceiling Speakers</div>
+							<div class="summary">Enjoy music and handsfree calls in your Nest with up to 5 built-in speakers. Turn on Sleep Mode to help you fall asleep to beautiful sounds of nature playing through your speakers.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_mood.svg" class="icon">
+							<div class="label">Set the Mood</div>
+							<div class="summary">Moods save preferences for your lights, climate and window privacy so you can switch it all up or down in just one tap.  Create yours or browse thousands more from others.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_profile.svg" class="icon">
+							<div class="label">Multiple User Profiles</div>
+							<div class="summary">Profiles enable each resident to have their own Digital Access Key, Moods and other personal settings. Allows up to 3 profiles per Nest.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_guest_access.svg" class="icon">
+							<div class="label">Guest Access</div>
+							<div class="summary">Securely issue Digital Access Keys to guests with a set expiry date. Or revoke them at any time so you can skip that awkward moment asking for your keys.</div>
+						</div>
+						<div class="feature">
+							<img src="images/icon_smart_security.svg" class="icon">
+							<div class="label">Enhanced Security</div>
+							<div class="summary">End-to-end Encryption (E2EE), a steel security entrance door, anti-bandit windows, built-in motion sensors and a high-decibel alarm system — all so you can sleep with both eyes closed.</div>
+						</div>
+					</div>
+				</div>
+
+
+
+			</div>
+		</section>
+
+
+
+
+		<section id="models">
+			<div class="text-holder">
+				<div class="title">Yeah! You've got some sweet, sweet options.</div>
+				<div class="summary-text">Fit any space, lifestyle or budget. With 3 sizes in 6 colors, you’ll enjoy freedom to choose a Nest that’s uniquely you.</div>
+			</div>
+
+			<div class="container">
+				<div class="nest-model">
+					<div class="name-price">
+						<div class="item name">SOLO</div>
+						<div class="item size">12 x 40 ft — 480 SQFT</div>
+						<div class="item">$89,000+</div>
+					</div>
+					<img class="image solo" srcset="images/models_solo_small.png 1365w, images/models_solo.png 2730w" alt="Roombus Nest Solo">
+				</div>
+				<div class="nest-model">
+					<div class="name-price">
+						<div class="item name">NANO</div>
+						<div class="item size">12 x 28 ft — 336 SQFT</div>
+						<div class="item">$69,000+</div>
+					</div>
+					<img class="image nano" srcset="images/models_nano_small.png 1074w, images/models_nano.png 2148w" alt="Roombus Nest Nano">
+				</div>
+				<div class="nest-model">
+					<div class="name-price">
+						<div class="item name">PICO</div>
+						<div class="item size">12 x 20 ft — 240 SQFT</div>
+						<div class="item">$59,000+</div>
+					</div>
+					<img class="image pico" srcset="images/models_pico_small.png 1074w, images/models_pico.png 2148w" alt="Roombus Nest Pico">
+				</div>
+			</div>
+		</section>
+
+
+
+
+		<section id="colors" class="slide">
+			<div class="text-holder" id="colors-text">
+				<div class="title">#LOVE Colors for a Cause.</div>
+				<div class="summary-text">For every #LOVE color we sell, we give a portion of our profits to a cause that matters to you.</div>
+				<div class="color-selector">
+					<div id="red-palette" onclick="NestColors.swapTo(0)" class="color" style="background-color: #EB4132;">
+						<img src="images/icon_love_white.svg">
+					</div>
+					<div id="grey-palette" onclick="NestColors.swapTo(5)" class="color" style="background-color: #3F3F3F;">
+						<img src="images/icon_love_white.svg">
+					</div>
+					<div id="white-palette" onclick="NestColors.swapTo(1)" class="color" style="background-color: #FFFFFF;">
+						<img src="images/icon_love_grey.svg">
+					</div>
+					<div id="pink-palette" onclick="NestColors.swapTo(2)" class="color" style="background-color: #CC5193;">
+						<img src="images/icon_love_white.svg">
+					</div>
+					<div id="teal-palette" onclick="NestColors.swapTo(3)" class="color" style="background-color: #20B3B4;"></div>
+					<div id="yellow-palette" onclick="NestColors.swapTo(4)" class="color" style="background-color: #F8B50F;"></div>
+				</div>
+				<div id="color-name">#LOVE White</div>
+			</div>
+			<div id="nest-switcher">
+				<div class="nest-image red" id="red-scene"></div>
+				<div class="nest-image grey" id="grey-scene"></div>
+				<div class="nest-image white" id="white-scene"></div>
+				<div class="nest-image pink" id="pink-scene"></div>
+				<div class="nest-image teal" id="teal-scene"></div>
+				<div class="nest-image yellow" id="yellow-scene"></div>
+			</div>
+		</section>
+
+
+
+
+		<!--<section id="reserve" class="slide">
+			<div class="text-holder">
+				<div class="heading">RESERVE YOURS NOW.</div>
+
+				<div class="reserve-slide-container">
+
+					<div class="reserve-slide" id="reserve-slide-1">
+						<div class="summary-text">Select a Model</div>
+						<div class="single-choice" data-key="reservationModel">
+							<div class="choice" onclick="singleChoice.select(this, Reserve.onSelectType)" data-value="SOLO">
+								<div class="choice-title big">SOLO</div>
+								<div class="choice-info">480 SQFT</div>
+							</div>
+							<div class="choice" onclick="singleChoice.select(this, Reserve.onSelectType)" data-value="NANO">
+								<div class="choice-title big">NANO</div>
+								<div class="choice-info">336 SQFT</div>
+							</div>
+							<div class="choice" onclick="singleChoice.select(this, Reserve.onSelectType)" data-value="PICO">
+								<div class="choice-title big">PICO</div>
+								<div class="choice-info">240 SQFT</div>
+							</div>
+						</div>
+						
+						<div class="summary-text">I would like to</div>
+						<div class="single-choice" data-key="reservationType">
+							<div class="choice" onclick="singleChoice.select(this, Reserve.onSelectType)" data-value="BUY">
+								<div class="choice-title">BUY</div>
+							</div>
+							<div class="choice" onclick="singleChoice.select(this, Reserve.onSelectType)" data-value="RENT">
+								<div class="choice-title">RENT</div>
+							</div>
+						</div>
+
+						<div id="reserve-zero">
+							<input type="checkbox" id="reserve-zero-check"><label for="reserve-zero-check">I'm interested in LIGHT Battery and Solar Panels</label>
+						</div>
+
+						<div id="reserve-info">
+							<div class="deposit-pricing">
+								<div class="label">Reservation Deposit</div>
+								<img class="icon" onclick="Reserve.showDepositInfo()" src="images/icon_info.svg">
+								<div class="price">$100</div>
+							</div>
+							<div class="deposit-comment">Deposit is refundable. Financing, locations and options will be available as production nears. Land purchase and building permit assistance program to be announced. Nests expected Early 2022.</div>
+							<div class="reserve-button" id="payment-request-button"></div>
+							<div class="reserve-button local-button" onclick="Reserve.switchToCardPayment()"><div class="label">PAY WITH CREDIT CARD</div></div>
+						</div>
+					</div>
+
+					<div class="reserve-slide" id="reserve-slide-2">
+						<form id="reserve-form">
+							<label for="r-name">Name</label>
+							<input type="text" name="r-name" id="r-name" placeholder="Jane Doe">
+							<label for="r-email">Email</label>
+							<input type="email" name="r-email" id="r-email" placeholder="janedoe@gmail.com">
+							<label for="r-phone">Phone Number</label>
+							<input type="tel" name="r-phone" id="r-phone" placeholder="(800) 123-4567">
+							<label for="r-state">State</label>
+							<select id="r-state" name="r-state">
+								<option value="">Select State</option>
+								<option value="AL">Alabama</option>
+								<option value="AK">Alaska</option>
+								<option value="AZ">Arizona</option>
+								<option value="AR">Arkansas</option>
+								<option value="CA">California</option>
+								<option value="CO">Colorado</option>
+								<option value="CT">Connecticut</option>
+								<option value="DE">Delaware</option>
+								<option value="DC">District Of Columbia</option>
+								<option value="FL">Florida</option>
+								<option value="GA">Georgia</option>
+								<option value="HI">Hawaii</option>
+								<option value="ID">Idaho</option>
+								<option value="IL">Illinois</option>
+								<option value="IN">Indiana</option>
+								<option value="IA">Iowa</option>
+								<option value="KS">Kansas</option>
+								<option value="KY">Kentucky</option>
+								<option value="LA">Louisiana</option>
+								<option value="ME">Maine</option>
+								<option value="MD">Maryland</option>
+								<option value="MA">Massachusetts</option>
+								<option value="MI">Michigan</option>
+								<option value="MN">Minnesota</option>
+								<option value="MS">Mississippi</option>
+								<option value="MO">Missouri</option>
+								<option value="MT">Montana</option>
+								<option value="NE">Nebraska</option>
+								<option value="NV">Nevada</option>
+								<option value="NH">New Hampshire</option>
+								<option value="NJ">New Jersey</option>
+								<option value="NM">New Mexico</option>
+								<option value="NY">New York</option>
+								<option value="NC">North Carolina</option>
+								<option value="ND">North Dakota</option>
+								<option value="OH">Ohio</option>
+								<option value="OK">Oklahoma</option>
+								<option value="OR">Oregon</option>
+								<option value="PA">Pennsylvania</option>
+								<option value="RI">Rhode Island</option>
+								<option value="SC">South Carolina</option>
+								<option value="SD">South Dakota</option>
+								<option value="TN">Tennessee</option>
+								<option value="TX">Texas</option>
+								<option value="UT">Utah</option>
+								<option value="VT">Vermont</option>
+								<option value="VA">Virginia</option>
+								<option value="WA">Washington</option>
+								<option value="WV">West Virginia</option>
+								<option value="WI">Wisconsin</option>
+								<option value="WY">Wyoming</option>
+							</select>
+
+							<label for="stripe-payment">Card Details</label>
+							<div id="stripe-payment"></div>
+							<div id="stripe-error"></div>
+
+							<div class="reserve-button local-button" onclick="Reserve.checkoutCardPayment()"><div class="label">RESERVE NEST</div></div>
+							<div class="text-link" onclick="Reserve.returnToSpecs()">CANCEL</div>
+						</form>
+					</div>
+
+					<div class="reserve-slide" id="reserve-slide-3">
+						<div id="busy-title" class="title">Thanks, <span id="reserve-complete-name"></span>.</div>
+						<div id="busy-icon" class="icon"></div>
+						<div id="busy-blip"></div>
+						<div id="busy-status-message" class="comment">Reserving your Nest.</div>
+						<div id="busy-status-success" class="comment">You're Amazing!</div>
+						<div id="busy-status-summary" class="summary-text">Your reservation has been received. We'll be sending you an email with some more info shortly. Feel free to let your friends know!</div>
+						<div id="busy-status-sharers" class="social-sharers">
+							<div class="sharer" onclick="Reserve.shareToTwitter()">
+								<img src="images/icon_social_twitter.svg">
+								<div class="label">Tweet</div>
+							</div>
+							<div class="sharer" onclick="Reserve.shareToFacebook()">
+								<img src="images/icon_social_facebook.svg">
+								<div class="label">Share</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="reservation-notice">
+					<div class="reservation-title">Reservation Deposit Notice.</div>
+					<div class="reservation-summary">
+						<p>Your reservation deposit will be deducted from the price of your Nest when you complete and finalize your order.</p>
+						<p>When you reserve a Nest, you are assigned a spot on the queue for purchase and rentals. You'll be able to switch between BUY and RENT after reservation until your order is finalized.</p>
+						<p>You can cancel your reservation at anytime for a partial refund of $90. A $10 deduction is applied to cover our payment gateway provider charges, as well as our administrative fees.</p>
+					</div>
+					<span class="reservation-button" onclick="Reserve.hideDepositInfo()">OKAY</span>
+				</div>
+			</div>
+		</section>-->
+
+
+
+
+		<!--<section id="partnership" class="slide">
+			<div class="text-holder">
+				<div class="title">Roombus Partnership</div>
+				<div class="summary-text">Unlock a new revenue stream. Lease your backyard to Roombus or finance a Nest for Rental with as little as $2,000 and guarantee a fixed monthly income.</div>
+				<div class="jump-button" id="partnership-button" onclick="window.open('/partnership', '_self')">
+					<svg class="box" width="13px" height="10px" viewBox="0 0 13 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+						<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+							<g transform="translate(-663.000000, -339.000000)">
+								<g transform="translate(654.000000, 329.000000)" fill="none">
+									<path class="arrow_vector" d="M13.6823596,21 C13.9478162,21 14.1690301,20.9065986 14.3460011,20.7197958 L18.084515,16.9812819 C18.2713178,16.7895632 18.3647192,16.5732653 18.3647192,16.332388 C18.3647192,16.0767631 18.2823785,15.8678389 18.1176971,15.7056154 C17.9530157,15.5433919 17.7502363,15.4622802 17.509359,15.4622802 C17.3717149,15.4622802 17.2500473,15.4893175 17.1443562,15.5433919 C17.0386652,15.5974664 16.9464927,15.6638306 16.8678389,15.7424844 L15.680658,16.9222915 L14.528537,18.2628474 L14.5819626,17.0107771 L14.5819626,8.93647192 C14.5819626,8.65626773 14.4983929,8.43013802 14.3312535,8.25808281 C14.1641142,8.0860276 13.9478162,8 13.6823596,8 C13.4119871,8 13.1932312,8.0860276 13.0260919,8.25808281 C12.8589525,8.43013802 12.7753829,8.65626773 12.7753829,8.93647192 L12.7753829,17.0107771 L12.8321316,18.267252 L11.6766875,16.9222915 L10.4968803,15.7424844 C10.4182265,15.6638306 10.3260541,15.5974664 10.220363,15.5433919 C10.114672,15.4893175 9.99300435,15.4622802 9.85536018,15.4622802 C9.61448289,15.4622802 9.41170354,15.5433919 9.24702212,15.7056154 C9.08234071,15.8678389 9,16.0767631 9,16.332388 C9,16.5732653 9.0934014,16.7895632 9.2802042,16.9812819 L13.0187181,20.7197958 C13.1956892,20.9065986 13.416903,21 13.6823596,21 Z" id="↓" fill-rule="nonzero" transform="translate(13.682360, 14.500000) rotate(-90.000000) translate(-13.682360, -14.500000) "></path>
+								</g>
+							</g>
+						</g>
+					</svg>
+					<div class="icon"></div><div class="icon-zoom"></div><div class="label">Partnership Options</div>
+				</div>
+			</div>
+		</section>-->
+
+
+
+
+		<section id="contact" class="slide">
+			<div class="text-holder">
+				<div class="title">Contact Us</div>
+				<div class="summary-text">Fill out the form below and we'll get back to you as soon as possible.</div>
+			</div>
+
+			<div class="container">
+				<div class="contact-content">
+					<div class="contact-image">
+						<img src="personal.jpeg" alt="Personal Contact Image">
+					</div>
+					<div class="contact-form">
+						<form id="contactForm">
+							<div class="form-group">
+								<label for="contactName">Name</label>
+								<input type="text" id="contactName" class="modern-input" placeholder="Enter your name">
+							</div>
+							<div class="form-group">
+								<label for="contactEmail">Email</label>
+								<input type="email" id="contactEmail" class="modern-input" placeholder="Enter your email">
+							</div>
+							<div class="form-group">
+								<label for="contactPhone">Phone</label>
+								<input type="tel" id="contactPhone" class="modern-input" placeholder="Enter your phone number">
+							</div>
+							<div class="form-group">
+								<label for="contactMessage">Message</label>
+								<textarea id="contactMessage" class="modern-input" placeholder="Enter your message" rows="5"></textarea>
+							</div>
+							<button type="submit" class="submit-btn">Send Message</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<footer>
+			<div class="legal">
+				
+				<div class="footer-text">
+					Say hello! → <a href="mailto:hello@roombus.com">hello@Domus.com</a><br>
+					© 2024 Domus, Inc.<br>
+					For Life & Happiness"
+				</div>
+				<div class="social-icons">
+					<a href="https://twitter.com" target="_blank"><img class="icon tw" src="images/social_twitter.svg"></a>
+					<a href="https://instagram.com/" target="_blank"><img class="icon ig" src="images/social_instagram.svg"></a>
+					<!--<a href="https://www.facebook.com/myroombus" target="_blank"><img class="icon" src="images/social_facebook.svg"></a>-->
+				</div>
+			</div>
+			<!--<div class="contact">
+				<img class="footer-news-image" src="images/footer_happiness_newsletter.svg">
+				<div class="footer-text">Follow our journey to happiness with progress updates, upcoming events and even some sweet exclusive perks.</div>
+				<div id="footerInputArea">
+					<input id="newsletterEmail" type="email" maxlength="50" placeholder="Enter your email" />
+					<div id="footerButton">
+						<img id="footerButtonSend" class="icon" src="images/footer_send_arrow.svg" />
+						<img id="footerButtonBusy" class="icon" src="images/footer_send_busy.svg" />
+						<img id="footerButtonDone" class="icon" src="images/footer_send_done.svg" />
+					</div>
+				</div>
+			</div>-->
+		</footer>
+
+
+		<!-- WhatsApp Button -->
+		<div class="whatsapp-button" id="whatsappButton">
+			<div class="whatsapp-icon"></div>
+		</div>
+
+		<!-- WhatsApp Popup -->
+		<div class="whatsapp-popup" id="whatsappPopup">
+			<div class="whatsapp-header">
+				<h3>WhatsApp Chat</h3>
+				<button class="close-btn" id="closePopup">&times;</button>
+			</div>
+			<div class="whatsapp-message" id="whatsappMessage">
+				Olá! 👋 Estamos aqui para ajudar. Como podemos ajudá-lo hoje?
+			</div>
+			<textarea class="whatsapp-input" id="whatsappInput" placeholder="Digite sua mensagem..." rows="3"></textarea>
+			<button class="whatsapp-send-btn" id="sendWhatsapp">Enviar Mensagem</button>
+		</div>
+		<!-- End WhatsApp Popup -->
+
+		<script src="js/gsap.min.js"></script>
+		<script src="js/CSSRulePlugin.min.js"></script>
+		<script src="js/ScrollToPlugin.min.js"></script>
+		<script src="js/EasePack.min.js"></script>
+		<script src="https://js.stripe.com/v3/"></script>
+		<script async="" src="js/roombus.js"></script>
+		<script async="" src="js/single-choice.js"></script>
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-127079089-1"></script>
+		<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-127079089-1');</script>
+
+	
+
+</body></html>

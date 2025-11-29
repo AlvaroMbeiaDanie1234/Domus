@@ -1,0 +1,538 @@
+@media only screen
+and (min-width: 721px)
+and (max-width: 1024px)
+and (orientation: portrait) {
+	#home .text-holder {
+		top: 25vw;
+		max-width: unset;
+		width: 100%;
+		padding: 0 8vw;
+		box-sizing: border-box;
+		left: 0; right: 0;
+		margin: auto;
+		color: #161a1b;
+	}
+	#home .title {
+		font-size: 6.5vw;
+	}
+	#home .caption {
+		box-sizing: border-box;
+		padding: 4vw 0 6vw;
+		font-size: 4.25vw;
+		line-height: 6vw;
+	}
+
+
+	#smart-doorman-slide .caption {
+		padding: 0 3vw;
+	}
+	#smart-features-slide .text-holder {
+		padding: 80px;
+	}
+	#smart-roomos-slide {
+		min-height: unset;
+		max-height: 950px;
+	}
+	#smart-roomos-slide .text-holder {
+		padding: 0 3vw;
+	}
+
+	#models .text-holder {
+		padding: 130px 60px 90px;
+	}
+	#models .container {
+		padding-left: 60px;
+	}
+
+	#build {
+		min-height: 1300px;
+		background-position: bottom;
+	}
+	#build .text-holder {
+		top: 100px;
+		left: 60px;
+	}
+	#build .container {
+		max-width: 440px;
+		bottom: 60px;
+		right: 60px;
+	}
+
+	.columns .heading {
+		font-size: 7vw;
+		line-height: 5.5vw;
+	}
+	.columns .caption {
+		font-size: 3vw;
+		line-height: 4vw;
+	}
+
+	#colors {
+		height: unset;
+		min-height: 88vw;
+	}
+	#colors .text-holder {
+		padding: 6vw 20px 0;
+	}
+	#colors #color-name {
+		top: 42vw;
+	}
+
+	#reserve {
+		height: unset;
+		min-height: 1100px;
+		background-position: left;
+	}
+}
+
+@media only screen and (max-width: 720px) {
+	.slide {
+		background-attachment: unset;
+		min-height: 100%;
+		font-size: 0.5vw;
+	}
+
+	.columns {
+		flex-direction: column;
+		padding-bottom: 0;
+	}
+	.columns .explainer {
+		padding: 0 20px 100px;
+		
+		width: 100%;
+	}
+	.columns .heading {
+		padding-bottom: 40px;
+	}
+	.columns .heading, .columns .caption {
+		text-align: unset;
+	}
+	.columns .caption {
+		font-size: 6vw;
+	}
+	.columns .image-container {
+		width: 100%;
+	}
+	.columns .image-container .image {
+		width: 100%;
+	}
+
+	.heading {
+		font-size: 13.5vw;
+		letter-spacing: -0.5vw;
+		line-height: 13vw;
+		font-weight: 900;
+	}
+	.sub-heading {
+		font-size: 11vw;
+		letter-spacing: -0.35vw;
+	}
+	.title {
+		font-size: 7.5vw;
+		letter-spacing: -0.25vw;
+	}
+	.caption {
+		font-size: 5.5vw;
+		position: relative;
+		text-align: center;
+		letter-spacing: -0.25px;
+		line-height: 7.5vw;
+	}
+	.summary-text {
+		font-size: 4.5vw;
+		line-height: 6.5vw;
+	}
+	.section-title {
+		font-size: 6vw;
+		letter-spacing: 0vw;
+		line-height: 8vw;
+	}
+
+	.single-choice .choice {
+		padding: 10px 0;
+	}
+
+
+
+	#home {
+		background-image: image-set(
+		url(../images/home_hero_solo_mobile_small.jpg) 1x,
+		url(../images/home_hero_solo_mobile.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/home_hero_solo_mobile_small.jpg) 1x,
+			url(../images/home_hero_solo_mobile.jpg) 2x
+		);
+		background-position: bottom;
+	}
+	#home .home-sky-shade {
+		height: 550px;
+	}
+	#home .text-holder {
+		padding-left: 3vw;
+		padding-right: 3vw;
+		top: 35vw;
+	}
+	#home .home-cta-button {
+		display: table;
+		margin-left: 0;
+		left: 0; right: 0;
+		margin: auto;
+		margin-top: 2vw;
+	}
+	.header .nav-strip {
+		display: none;
+	}
+	.header .roombus-logo {
+		width: 50vw;
+		height: 10vw;
+		left: 6vw;
+		margin: auto;
+		top: 6vw;
+		background-size: contain;
+	}
+
+	#build {
+		background-image: url('../images/build_solo_nest_mobile.jpg');
+		background-position: top;
+		min-height: 800px;
+	}
+	#build-scroll-position {
+		top: 0px;
+	}
+	#build .text-holder {
+		max-width: unset;
+		width: 100%;
+		padding: 7vw;
+		left: 0; right: 0;
+		top: 5vw;
+	}
+	#build .summary-text {
+		margin: 8vw 0;
+	}
+	#build-features {
+		max-width: 100%;
+		padding-top: 30px;
+	}
+	#build .container {
+		text-align: left;
+		width: 100%;
+		top: 65vw;
+		left: 0; right: 0;
+		padding: 0 8vw;
+		box-sizing: border-box;
+	}
+
+
+	#features .text-holder {
+		padding: 100px 20px 70px;
+	}
+	#features .usgbc-badge {
+		width: 160px;
+		left: 0; right: 0;
+		margin-top: 50px;
+	}
+
+	.feature-container {
+		flex-direction: column;
+	}
+	.feature-image {
+		flex-basis: 500px;
+		width: 100%;
+	}
+	.feature-card {
+		flex-basis: unset;
+		min-height: 300px;
+	}
+	.feature-card .caption {
+		margin: 10px 0 15px;
+	}
+	.feature-card .comment {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+
+
+
+	#smart-poster {
+		background-image: url('../images/smart_home_mobile.jpg');
+		background-attachment: unset;
+		min-height: 1000px;
+	}
+	#smart-poster .text-holder {
+		max-width: 100%;
+		padding: 10px;
+		padding-top: 60px;
+	}
+	#smart-poster .summary-text {
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+	.smart-icon-container {
+		width: 100%;
+	}
+	.smart-icon {
+		height: 120px;
+	}
+	.smart-icon .icon {
+		height: 36px;
+		margin-bottom: 12px;
+	}
+	.smart-icon .label {
+		font-size: 11px;
+	}
+
+
+
+	#smart-doorman-slide {
+		background-image: image-set(
+			url(../images/doorman_hero_mobile_small.jpg) 1x,
+			url(../images/doorman_hero_mobile_small.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/doorman_hero_mobile_small.jpg) 1x,
+			url(../images/doorman_hero_mobile_small.jpg) 2x
+		);
+		min-height: 800px;
+		color: black;
+	}
+	#smart-doorman-slide .title {
+		padding: 80px 10px 0;
+	}
+	#smart-doorman-slide .caption {
+		padding: 0 20px;
+		bottom: 80px;
+	}
+
+	#smart-roomos-slide {
+		background-image: image-set(
+			url(../images/hero_roomos_mobile_small.jpg) 1x,
+			url(../images/hero_roomos_mobile.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/hero_roomos_mobile_small.jpg) 1x,
+			url(../images/hero_roomos_mobile.jpg) 2x
+		);
+	
+		background-position: top center;
+		min-height: 700px;
+		color: white;
+	}
+	#smart-roomos-slide .text-holder {
+		bottom: 60px;
+	}
+	#smart-roomos-slide .caption {
+		margin-top: 20px;
+	}
+
+
+	#smart-features-slide .text-holder {
+		padding: 80px 20px 60px;
+	}
+	#smart-features-slide .title {
+		text-align: left;
+		margin-bottom: 75px;
+	}
+	.smart-features {
+		justify-content: space-around;
+	}
+	.smart-features .feature:last-child {
+		left: 5px;
+		margin-right: auto;
+		position: relative;
+	}
+	.smart-features .feature {
+		flex-basis: 47%;
+	}
+	.smart-features .icon {
+		height: 42px;
+		margin-bottom: 20px;
+	}
+	.smart-features .label {
+		font-size: 3.75vw;
+		margin-bottom: 6px;
+	}
+	.smart-features .summary {
+		font-size: 3.75vw;
+		color: #999999;
+	}
+
+
+
+
+	#models .text-holder {
+		padding: 80px 20px 50px;
+	}
+	#models .title {
+		max-width: 80%;
+		text-align: left;
+		padding-bottom: 30px;
+	}
+	#models .summary-text {
+		width: 100%;
+		max-width: 530px;
+	}
+	#models .nest-model {
+		padding-bottom: 10px;
+	}
+	.nest-model .name-price {
+		width: 90%;
+	}
+	.name-price .item {
+		font-size: 14px;
+	}
+	.name-price .item.name {
+		font-size: 20px;
+		margin-top: -3px;
+	}
+
+	.nest-model .image.solo {
+		top: -20px;
+	}
+	.nest-model .image.nano {
+		top: -20px;
+	}
+	.nest-model .image.pico {
+		top: -20px;
+	}
+
+
+
+	#colors {
+		color: white;
+		text-align: center;
+		min-height: 560px;
+	}
+
+	#nest-switcher .nest-image.red {
+		background-image: image-set(
+			url(../images/nest_solo_red_mobile.jpg) 1x,
+			url(../images/nest_solo_red_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/nest_solo_red_mobile.jpg) 1x,
+			url(../images/nest_solo_red_mobile_2x.jpg) 2x
+		);
+	}
+	#nest-switcher .nest-image.white {
+		background-image: image-set(
+			url(../images/nest_solo_white_mobile.jpg) 1x,
+			url(../images/nest_solo_white_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/nest_solo_white_mobile.jpg) 1x,
+			url(../images/nest_solo_white_mobile_2x.jpg) 2x
+		);
+	}
+	#nest-switcher .nest-image.pink {
+		background-image: image-set(
+			url(../images/nest_solo_pink_mobile.jpg) 1x,
+			url(../images/nest_solo_pink_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/nest_solo_pink_mobile.jpg) 1x,
+			url(../images/nest_solo_pink_mobile_2x.jpg) 2x
+		);
+	}
+	#nest-switcher .nest-image.teal {
+		background-image: image-set(
+			url(../images/nest_solo_teal_mobile.jpg) 1x,
+			url(../images/nest_solo_teal_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/nest_solo_teal_mobile.jpg) 1x,
+			url(../images/nest_solo_teal_mobile_2x.jpg) 2x
+		);
+	}
+	#nest-switcher .nest-image.yellow {
+		background-image: image-set(
+			url(../images/nest_solo_yellow_mobile.jpg) 1x,
+			url(../images/nest_solo_yellow_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/nest_solo_yellow_mobile.jpg) 1x,
+			url(../images/nest_solo_yellow_mobile_2x.jpg) 2x
+		);
+	}
+	#nest-switcher .nest-image.grey {
+		background-image: image-set(
+			url(../images/nest_solo_grey_mobile.jpg) 1x,
+			url(../images/nest_solo_grey_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/nest_solo_grey_mobile.jpg) 1x,
+			url(../images/nest_solo_grey_mobile_2x.jpg) 2x
+		);
+	}
+
+
+	#partnership {
+		min-height: 600px;
+		background-image: image-set(
+			url(../images/partnership_nano_mobile.jpg) 1x,
+			url(../images/partnership_nano_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/partnership_nano_mobile.jpg) 1x,
+			url(../images/partnership_nano_mobile_2x.jpg) 2x
+		);
+	}
+	#partnership .text-holder {
+		padding: 90px 20px 0;
+	}
+
+
+	#reserve {
+		min-height: 1150px;
+		background-position: bottom center;
+		background-color: #24252D;
+		background-image: image-set(
+			url(../images/reserve_solo_mobile.jpg) 1x,
+			url(../images/reserve_solo_mobile_2x.jpg) 2x
+		);
+		background-image: -webkit-image-set(
+			url(../images/reserve_solo_mobile.jpg) 1x,
+			url(../images/reserve_solo_mobile_2x.jpg) 2x
+		);
+	}
+	#reserve .text-holder {
+		color: white;
+		width: 100%;
+		margin: auto;
+		padding: 50px 20px 0;
+	}
+	#reserve .heading {
+		padding-bottom: 30px;
+	}
+
+	footer {
+		text-align: center;
+		padding: 40px 30px 60px;
+		flex-wrap: wrap-reverse;
+		justify-content: center;
+	}
+	footer .legal {
+		width: 100%;
+		flex-basis: unset;
+		flex-shrink: 0;
+		flex-grow: 0;
+		max-width: 350px;
+	}
+	footer .contact {
+		width: 100%;
+		flex-basis: unset;
+		flex-shrink: 0;
+		flex-grow: 0;
+		max-width: 350px;
+		padding-bottom: 60px;
+	}
+}
+
+
+
+
+/* 4/5K Monitors */
+@media only screen and (min-width: 3600px) {
+
+}
