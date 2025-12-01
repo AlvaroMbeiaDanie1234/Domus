@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="56px" height="54px" viewBox="0 0 56 54" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 64 (93537) - https://sketch.com -->
+    <title>Group Copy</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <ellipse id="path-1" cx="25" cy="6" rx="18" ry="4"></ellipse>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Group-Copy" transform="translate(3.000000, 3.000000)">
+            <g id="Line-2-+-Line-2-Copy-+-Line-2-Copy-2-+-Line-2-Copy-3-+-Line-2-Copy-4-+-Line-2-Copy-8-+-Line-2-Copy-7-+-Line-2-Copy-6-+-Line-2-Copy-5-Mask">
+                <ellipse id="Mask" stroke="#FFFFFF" stroke-width="3" cx="25" cy="6" rx="26.5" ry="7.5"></ellipse>
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <g id="Mask-Copy"></g>
+                <ellipse id="Mask-Copy-3" stroke="#FFFFFF" stroke-width="2" mask="url(#mask-2)" cx="25.5" cy="-3.5" rx="26.5" ry="11.5"></ellipse>
+                <ellipse id="Mask-Copy-4" stroke="#FFFFFF" stroke-width="2" mask="url(#mask-2)" cx="25.5" cy="-14.5" rx="26.5" ry="17.5"></ellipse>
+            </g>
+            <path d="M0,43 C7.55925329,47.1787392 15.8925866,49.2681089 25,49.2681089 C34.1074134,49.2681089 42.4407467,47.1787392 50,43" id="Line" stroke="#BBBBBB" stroke-width="3" stroke-linecap="round" stroke-dasharray="1,9"></path>
+            <path d="M7,33 C12.4426624,36.0086923 18.4426624,37.5130384 25,37.5130384 C31.5573376,37.5130384 37.5573376,36.0086923 43,33" id="Line-Copy-3" stroke="#C7C7C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="2,5"></path>
+            <path d="M15,23 C18.0237013,24.6714957 21.3570346,25.5072435 25,25.5072435 C28.6429654,25.5072435 31.9762987,24.6714957 35,23" id="Line-Copy-2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+        </g>
+    </g>
+</svg>
